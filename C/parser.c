@@ -21,7 +21,7 @@ _Noreturn void Parser_notATypeError(Parser *parser, u64 longs, u64 shorts, Token
     error(parser->lexer.cur_line, "'%s %s%d' is not a valid type", longs?"long":shorts?"short":"", longs == 2?"long ":"", type);
 }
 
-inline void Parser_eat(Parser *parser, Token *token, TokenType token_type) {
+void Parser_eat(Parser *parser, Token *token, TokenType token_type) {
     if (token->type == token_type) {
         Lexer_eat(&parser->lexer);
     } else {
@@ -774,7 +774,7 @@ Type *Parser_function(Parser *parser, Type *type) {
     return ftype;
 }
 
-inline Type *Parser_cvp(Parser *parser, Type *type) {
+Type *Parser_cvp(Parser *parser, Type *type) {
     // TODO(mdizdar): this doesn't yet take into account function pointers
     
     Token *token = Lexer_currentPeekedToken(&parser->lexer);

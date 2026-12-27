@@ -37,22 +37,22 @@ Token *Lexer_returnToken(Lexer *lexer, u64 lookahead, Token *t) {
     return t;
 }
 
-inline Token *Lexer_currentToken(Lexer *lexer) {
+Token *Lexer_currentToken(Lexer *lexer) {
     return lexer->token_at[lexer->pos - 1].token;
 }
 
-inline Token *Lexer_currentPeekedToken(Lexer *lexer) {
+Token *Lexer_currentPeekedToken(Lexer *lexer) {
     assert(lexer->token_at[lexer->peek - 1].token != NULL);
     return lexer->token_at[lexer->peek - 1].token;
 }
 
-inline void Lexer_resetPeek(Lexer *lexer) {
+void Lexer_resetPeek(Lexer *lexer) {
     lexer->peek = lexer->pos;
     lexer->cur_line = lexer->prev_line;
     lexer->cur_col = lexer->prev_col;
 }
 
-inline void Lexer_confirmPeek(Lexer *lexer) {
+void Lexer_confirmPeek(Lexer *lexer) {
     lexer->pos = lexer->peek;
     lexer->prev_line = lexer->cur_line;
     lexer->prev_col = lexer->cur_col;

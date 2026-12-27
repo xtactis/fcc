@@ -9,8 +9,10 @@ SCRIPT_DIR="$( pwd )"
 need_to_rebuild=0
 c_files="$SCRIPT_DIR/main.c
          $SCRIPT_DIR/IR/*.c
-	 $SCRIPT_DIR/utils/*.c
-	 $SCRIPT_DIR/C/*.c"
+         $SCRIPT_DIR/IR2AVR/*.c
+         $SCRIPT_DIR/utils/*.c
+         $SCRIPT_DIR/C/*.c
+         $SCRIPT_DIR/AVR/*.c"
 h_files="$SCRIPT_DIR/IR/*.h
          $SCRIPT_DIR/IR2AVR/*.h
          $SCRIPT_DIR/utils/*.h
@@ -33,6 +35,8 @@ if [ $need_to_rebuild = "1" ]; then
     pushd build > /dev/null
 
     time gcc -std=c17 -Wall -Wextra -Og -g -fdiagnostics-color=always $c_files -o fcc
+    time gcc -std=c17 -Wall -Wextra -O0 -fdiagnostics-color=always $c_files -o fcc
+    time gcc -std=c17 -Wall -Wextra -O2 -fdiagnostics-color=always $c_files -o fcc
     status=$?
 
     popd > /dev/null # build

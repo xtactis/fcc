@@ -115,13 +115,11 @@
             return NULL; \
         } \
         u64 hash = key_type##_hash(key) % map->capacity; \
-        u64 travel = 0; \
         while (map->occupied[hash] != 0) { \
             if (key_type##_eq(&map->table[hash].key, key)) { \
                 return map->table + hash; \
             } \
             hash = (hash+1) % map->capacity; \
-            ++travel; \
         } \
         return NULL; \
     } \
@@ -146,7 +144,6 @@
     \
     void key_type##value_type##HashMap_erase(key_type##value_type##HashMap *map, const key_type *key) { \
         u64 hash = key_type##_hash(key) % map->capacity; \
-        u64 travel = 0; \
         while (map->occupied[hash] != 0) { \
             if (key_type##_eq(&map->table[hash].key, key)) { \
                 map->occupied[hash] = 0; \
@@ -154,7 +151,6 @@
                 return; \
             } \
             hash = (hash+1) % map->capacity; \
-            ++travel; \
         } \
     } \
     \
